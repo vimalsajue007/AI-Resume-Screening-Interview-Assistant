@@ -26,16 +26,6 @@ python seed.py          # creates a default HR login: hr@company.com / ChangeMe1
 uvicorn app.main:app --reload
 ```
 
-**macOS / Linux:**
-```bash
-cd backend
-python -m venv venv
-.\venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-cp .env.example .env
-python seed.py
-uvicorn app.main:app --reload
-```
 
 The API is now running at `http://localhost:8000`. Interactive docs (Swagger UI) are at `http://localhost:8000/docs`.
 
@@ -48,16 +38,7 @@ npm run dev
 ```
 The app is now running at `http://localhost:5173`.
 
-Log in with the seeded HR account (`hr@company.com` / `ChangeMe123!`), or register a new HR/Recruiter account from the UI.
 
-### Switching to MySQL
-By default `DATABASE_URL` points at a local SQLite file so the project runs with zero external setup. To use MySQL instead, set in `backend/.env`:
-```
-DATABASE_URL=mysql+pymysql://root:yourpassword@localhost:3306/resume_screening
-```
-Create the database first (`CREATE DATABASE resume_screening;`), then re-run `python seed.py` — SQLAlchemy will create all tables automatically.
-
----
 
 ## 2. Architecture Overview
 
