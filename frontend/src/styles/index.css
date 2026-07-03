@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  background-color: #f8f6fc;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  color: #241c35;
+  background-image: radial-gradient(circle at 1px 1px, rgba(124, 58, 237, 0.05) 1px, transparent 0);
+  background-size: 22px 22px;
+  background-attachment: fixed;
+}
+
+::selection {
+  background-color: #fae8ff;
+  color: #241c35;
+}
+
+/* ---------- Cards & surfaces ---------- */
+.card {
+  background: #ffffff;
+  border: 1px solid #e6e0f5;
+  border-radius: 1.1rem;
+  box-shadow: 0 1px 2px rgba(36, 28, 53, 0.04), 0 8px 24px -12px rgba(36, 28, 53, 0.1);
+}
+
+/* ---------- Buttons ---------- */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background-color: #7c3aed;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-radius: 0.7rem;
+  padding: 0.6rem 1.15rem;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+  white-space: nowrap;
+}
+.btn-primary:hover {
+  background-color: #5b21b6;
+}
+.btn-primary:active {
+  transform: scale(0.98);
+}
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background-color: #ede9fe;
+  color: #5b21b6;
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-radius: 0.7rem;
+  padding: 0.6rem 1.15rem;
+  transition: background-color 0.15s ease;
+  white-space: nowrap;
+}
+.btn-secondary:hover {
+  background-color: #ddd3fb;
+}
+.btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  color: #8b84a3;
+  font-weight: 500;
+  font-size: 0.8rem;
+  border-radius: 0.6rem;
+  padding: 0.4rem 0.7rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.btn-ghost:hover {
+  background-color: #f1edfb;
+  color: #241c35;
+}
+
+.btn-danger-ghost {
+  color: #dc2626;
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+.btn-danger-ghost:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Inputs ---------- */
+.input-field {
+  width: 100%;
+  border: 1px solid #e6e0f5;
+  border-radius: 0.7rem;
+  padding: 0.6rem 0.85rem;
+  background: #ffffff;
+  font-size: 0.9rem;
+  color: #241c35;
+}
+.input-field::placeholder {
+  color: #c4bddd;
+}
+.input-field:focus {
+  outline: none;
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px #ede9fe;
+}
+
+/* ---------- Badges ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* ---------- Ticket-stub divider (signature motif) ----------
+   A perforated edge between a candidate's identity and their stats,
+   evoking a resume being torn from a stack for review. */
+.stub-divider {
+  position: relative;
+  border-top: 1.5px dashed #e6e0f5;
+}
+.stub-divider::before,
+.stub-divider::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  width: 12px;
+  height: 12px;
+  background: #f8f6fc;
+  border: 1px solid #e6e0f5;
+  border-radius: 999px;
+}
+.stub-divider::before {
+  left: -6px;
+}
+.stub-divider::after {
+  right: -6px;
+}
+
+/* ---------- Streaming text cursor ---------- */
+.stream-cursor::after {
+  content: "▍";
+  display: inline-block;
+  margin-left: 2px;
+  color: #c026d3;
+  animation: blink 1s step-start infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Scrollbar (subtle) ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: #e6e0f5;
+  border-radius: 999px;
+  border: 2px solid #f8f6fc;
+}
